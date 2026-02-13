@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Angie 💜</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Verdana, Geneva, Tahoma, sans-serif;
+  overflow:hidden;
+  text-align:center;
+  color:#fff;
+  background: radial-gradient(circle at top, #2b0035, #000000 70%);
+}
+
+/* contenedor para que el texto siempre se lea */
+.bloqueTexto{
+  background:rgba(0,0,0,.55);
+  padding:15px 20px;
+  border-radius:15px;
+  backdrop-filter: blur(4px);
+  box-shadow:0 0 15px rgba(178,102,255,.6);
+}
+
+/* títulos */
+h1,h2{
+  margin:10px 0;
+  font-weight:900;
+  letter-spacing:1px;
+  text-shadow:0 0 20px #b266ff, 0 0 10px black;
+}
+
+/* pantallas */
+.pantalla{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:25px;
+  box-sizing:border-box;
+  opacity:0;
+  transform:scale(1.05);
+  pointer-events:none;
+  transition:.7s;
+}
+.activa{
+  opacity:1;
+  transform:scale(1);
+  pointer-events:all;
+}
+
+/* corazón */
+.latido{
+  font-size:75px;
+  animation:latir 1s infinite;
+}
+@keyframes latir{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.25);}
+}
+
+/* lluvia */
+.lluvia{
+  position:fixed;
+  width:2px;
+  height:15px;
+  background:linear-gradient(transparent,#b266ff);
+  top:-20px;
+  animation:caer linear forwards;
+  opacity:.7;
+}
+@keyframes caer{
+  to{ transform:translateY(110vh);}
+}
+
+/* botones */
+button{
+  padding:14px 28px;
+  margin:10px;
+  border-radius:30px;
+  font-weight:bold;
+  border:none;
+  font-size:17px;
+}
+.si{
+  background:#a64dff;
+  color:white;
+  opacity:.5;
+  box-shadow:0 0 10px #c77dff;
+}
+.no{
+  background:white;
+  color:#6a00a3;
+}
+
+/* polaroid */
+.polaroid{
+  background:white;
+  padding:10px 10px 25px 10px;
+  border-radius:6px;
+  box-shadow:0 10px 25px rgba(0,0,0,.5);
+  transform:rotate(-3deg);
+}
+.polaroid img{
+  width:220px;
+  border-radius:4px;
+}
+
+/* nombre */
+#nombre{
+  font-weight:bold;
+  font-size:32px;
+  text-shadow:0 0 20px #d9a6ff;
+  height:40px;
+}
+
+/* carta */
+.carta{
+  max-width:320px;
+  line-height:1.8;
+  font-size:18px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1 -->
+<div class="pantalla activa" id="p1">
+  <div class="bloqueTexto">
+    <h2>Preparé algo para ti…</h2>
+    <p>Toca el corazón</p>
+  </div>
+  <div class="latido" id="inicio">💜</div>
+  <p>De: Luis</p>
+</div>
+
+<!-- 2 -->
+<div class="pantalla" id="p2">
+  <div class="bloqueTexto">
+    <h2>Esto es para…</h2>
+    <div id="nombre"></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="pantalla" id="p3">
+  <div class="bloqueTexto">
+    <h2>Hay recuerdos que valen mucho 💕</h2>
+  </div>
+  <div class="polaroid">
+    <img src="https://i.ibb.co/k6xM2BRS/file-0000000047a4720eb327f4f4a5fea30d.png">
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="pantalla" id="p4">
+  <div class="bloqueTexto carta" id="textoCarta"></div>
+</div>
+
+<!-- 5 -->
+<div class="pantalla" id="p5">
+  <div class="bloqueTexto">
+    <h2>Y ahora quiero preguntarte…</h2>
+    <h1>¿Quieres ser mi San Valentín?</h1>
+  </div>
+  <button class="si" id="btnSi" disabled>Sí 💜</button>
+  <button class="no" id="btnNo">No</button>
+</div>
+
+<!-- 6 -->
+<div class="pantalla" id="p6">
+  <div class="bloqueTexto">
+    <div class="latido">❤️</div>
+    <h2>Gracias por este momento, Angie</h2>
+    <p id="contador"></p>
+    <p id="secreto"></p>
+    <p id="lugar"></p>
+  </div>
+</div>
+
+<script>
+function ir(n){
+  document.querySelectorAll('.pantalla').forEach(p=>p.classList.remove('activa'));
+  document.getElementById('p'+n).classList.add('activa');
+}
+
+inicio.addEventListener("click",()=>{
+  ir(2);
+  escribirNombre();
+});
+
+function escribirNombre(){
+  const t="Angie 💜";
+  let i=0;
+  nombre.innerHTML="";
+  const inter=setInterval(()=>{
+    nombre.innerHTML+=t[i];
+    i++;
+    if(i>=t.length){
+      clearInterval(inter);
+      setTimeout(()=>ir(3),1200);
+      setTimeout(()=>{ ir(4); escribirCarta(); },2500);
+    }
+  },120);
+}
+
+function escribirCarta(){
+  const mensaje="No soy perfecto… pero lo que siento por ti es sincero y verdadero. Y quería preguntarte esto de una forma especial.";
+  let i=0;
+  textoCarta.innerHTML="";
+  const inter=setInterval(()=>{
+    textoCarta.innerHTML+=mensaje[i];
+    i++;
+    if(i>=mensaje.length){
+      clearInterval(inter);
+      setTimeout(()=>{ ir(5); habilitar(); },1200);
+    }
+  },40);
+}
+
+function habilitar(){
+  btnSi.disabled=false;
+  btnSi.style.opacity=1;
+}
+
+btnNo.addEventListener("touchstart",moverNo);
+btnNo.addEventListener("mouseover",moverNo);
+function moverNo(){
+  btnNo.style.position="absolute";
+  btnNo.style.left=Math.random()*80+"vw";
+  btnNo.style.top=Math.random()*80+"vh";
+}
+
+btnSi.onclick=()=>{
+  ir(6);
+  secreto.innerHTML="(Mi lugar favorito, dónde te Vi por primera vez... 💜)";
+  lugar.innerHTML="Plaza de armas de Juliaca 🌧";
+  iniciarContador();
+};
+
+function iniciarContador(){
+  const inicio = new Date("2023-10-14");
+  const hoy = new Date();
+  const dias = Math.floor((hoy - inicio)/(1000*60*60*24));
+  contador.innerHTML="Han pasado "+dias+" días desde que empezamos está historia💜";
+}
+
+/* lluvia */
+setInterval(()=>{
+  const l=document.createElement('div');
+  l.className='lluvia';
+  l.style.left=Math.random()*100+'vw';
+  l.style.animationDuration=(Math.random()*1+0.8)+'s';
+  document.body.appendChild(l);
+  setTimeout(()=>l.remove(),2000);
+},60);
+</script>
+
+</body>
+</html>
